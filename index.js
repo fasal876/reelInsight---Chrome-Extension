@@ -45,6 +45,7 @@ const fetchStorage = async () => {
     const today = new Date().toLocaleDateString("en-CA");
     const data = await chrome.storage.local.get(["reelCount"]);
     let storedData = data?.reelCount?.[today];
+
     console.log(data);
     if (data?.reelCount) {
       const reelCount = {
@@ -57,6 +58,7 @@ const fetchStorage = async () => {
         "17/08/2025": 400,
       };
       const keys = Object.keys(data.reelCount).filter((key) => key !== "limit");
+      console.log(keys);
       const values = keys.map((key) => data.reelCount[key]);
       const limit = data.reelCount.limit;
       drawChart(
