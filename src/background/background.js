@@ -51,11 +51,7 @@ chrome.runtime.onConnect.addListener((port) => {
 });
 
 async function intializeStorage() {
-  try {
-    await chrome.storage.local.set({ reelCount: { limit: 30 } });
-  } catch (err) {
-    throw err;
-  }
+  return await chrome.storage.local.set({ reelCount: { limit: 30 } });
 }
 
 async function updateStorage(name, data, logic) {
