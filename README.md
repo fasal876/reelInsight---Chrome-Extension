@@ -1,16 +1,47 @@
-# React + Vite
+# Insta Reels Counter (Chrome Extension)
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+A productivity-focused Chrome Extension that helps users track and limit their daily Instagram Reels consumption.  
+Built using **React**, **Vite**, and **CRXJS**, the extension monitors reel activity in real time and automatically blocks access once the user-defined limit is reached.
 
-Currently, two official plugins are available:
+---
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) (or [oxc](https://oxc.rs) when used in [rolldown-vite](https://vite.dev/guide/rolldown)) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+## 🚀 Features
 
-## React Compiler
+- **Real-Time Reel Counter**  
+  Tracks how many reels the user watches each day.
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+- **Daily Limit Enforcement**  
+  Users can set a maximum number of reels per day.
 
-## Expanding the ESLint configuration
+- **Automatic Blocking Page**  
+  When the limit is reached, the extension redirects the user to a custom `block.html` page.
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+- **Persistent Storage**  
+  Utilizes Chrome Storage API to store daily counts and user preferences.
+
+- **Background Automations**  
+  Background service worker resets counters daily using the Chrome Alarms API.
+
+- **Lightweight React Popup UI**  
+  Clean and responsive TailwindCSS design.
+
+- **MV3 Compliant**  
+  Built with Manifest V3, content scripts, and service workers.
+
+---
+
+## 🛠️ Tech Stack
+
+- **React + JavaScript (ES2023)**
+- **Vite + CRXJS**
+- **TailwindCSS**
+- **Chrome Extensions API (MV3)**
+  - Storage API
+  - Alarms API
+  - Runtime Messaging
+  - Content Scripts
+  - Background Service Workers
+
+---
+
+## 📁 Project Structure

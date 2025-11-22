@@ -7,18 +7,21 @@ chrome.runtime.onInstalled.addListener(async () => {
       console.log("storage initialized");
     }
     await initializeAlarm();
-    chrome.alarms.onAlarm.addListener(async (alarm) => {
-      if (alarm.name === "daily-task") {
-        cleanExpired();
-        await initializeAlarm();
-      }
-    });
+    console.log("alarms set succesfuly");
   } catch (err) {
     console.log(err);
   }
 });
 
+chrome.alarms.onAlarm.addListener(async (alarm) => {
+  if (alarm.name === "daily-task") {
+    console.log("alarm called");
+    cleanExpired();
+    await initializeAlarm();
+  }
+});
 let popupPort = null;
+
 chrome.runtime.onConnect.addListener((port) => {
   if (port.name === "content") {
     port.onMessage.addListener((msg) => {
@@ -31,6 +34,7 @@ chrome.runtime.onConnect.addListener((port) => {
     });
   }
   if (port.name === "popup") {
+    initializeAlarm();
     port.onMessage.addListener(async (msg) => {
       if (msg.action === "update-limit" && msg.limit) {
         await updateStorage("limit", msg.limit, updateLimit);
@@ -73,7 +77,7 @@ async function updateStorage(name, data, logic) {
 function updateDateCount(date, count, prev) {
   if (prev[date] >= prev.limit) {
     chrome.tabs.update({
-      url: "chrome-extension://" + chrome.runtime.id + "/block.html",
+      url: chrome.runtime.getURL("block.html"),
     });
     return null;
   }
@@ -90,6 +94,7 @@ function resetCount(date) {
 
 const initializeAlarm = async () => {
   const tomorrow = new Date().setHours(24, 0, 0, 0);
+  console.log("alarms setting");
   return chrome.alarms.create("daily-task", { when: tomorrow });
 };
 
